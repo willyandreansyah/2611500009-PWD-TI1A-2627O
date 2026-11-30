@@ -232,6 +232,20 @@ VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 $stmt = mysqli_prepare($koneksi, $sqlInsert);
 
 if ($stmt) {
+	// Mengikat nilai ke parameter kueri.
+	mysqli_stmt_bind_param(
+		$stmt,
+		"ssisssss",
+		$nama,
+		$email,
+		$semesterValid,
+		$tanggal,
+		$jenisPesan,
+		$minat,
+		$prodi,
+		$pesan
+	);
+	
 	// Pengikatan parameter dan eksekusi statement.
 } else {
 	$_SESSION["form_errors"] = [
