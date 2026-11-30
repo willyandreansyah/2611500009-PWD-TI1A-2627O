@@ -5,3 +5,4 @@ Pada P12, yang saya lakukan adalah:
 1. Menyalin artefak bahan pertemuan 11, sebagai baseline pertemuan 12, dan menguji tampilan `http://localhost/PWD/2627o/ti1a/2611500009-PWD-TI1A-2627O/pertemuan-12/` dimana hasilnya masih sama dengan artefak bahan pertemuan 11
 2. Menyiapkan direktori dan lingkungan pengembangan pertemuan 12, pengujian: Memastikan layanan Apache dan MySQL berjalan
 3. Memeriksa kesiapan basis data dan tabel kontak P12, pengujian: Memastikan basis data `db_pwd_2611500009` dan tabel `tbl_kontak_2611500009` tersedia, dan memeriksa sembilan atribut tabel yaitu: id, nama, email, semester, tanggal, jenis_pesan, minat, prodi, dan pesan, dan memeriksa data kontak dapat ditampilkan melalui tab Browse.
+4. Mengaktifkan session pada halaman utama P12, pengujian: Memeriksa bagian awal `index.php` dan memastikan `session_start()` ditulis sebelum pemanggilan berkas lain dan sebelum keluaran HTML
