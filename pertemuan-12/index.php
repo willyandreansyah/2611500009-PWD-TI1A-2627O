@@ -50,6 +50,29 @@ function tanggalValid(string $tanggal): bool
 // ---------------------------------------------------------------
 $errors = [];
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
+	// Mengambil data teks dari formulir.
+	$nama = is_string($_POST["nama"] ?? null)
+		? trim($_POST["nama"])
+		: "";
+	$email = is_string($_POST["email"] ?? null)
+		? trim($_POST["email"])
+		: "";
+	$semesterForm = is_string($_POST["semester"] ?? null)
+		? trim($_POST["semester"])
+		: "";
+	$tanggal = is_string($_POST["tanggal"] ?? null)
+		? trim($_POST["tanggal"])
+		: "";
+	$jenisPesan = is_string($_POST["jenis_pesan"] ?? null)
+		? trim($_POST["jenis_pesan"])
+		: "";
+	$prodi = is_string($_POST["prodi"] ?? null)
+		? trim($_POST["prodi"])
+		: "";
+	$pesan = is_string($_POST["pesan"] ?? null)
+		? trim($_POST["pesan"])
+		: "";
+
 	// Menentukan formulir mana yang dikirim melalui input tersembunyi "form_type".
 	$formType = ambilTeks("form_type");
 	$anchor = "home";
@@ -515,28 +538,28 @@ $labelKontak = [
 				<button type="reset">Batal</button>
 			</form>
 
-				<article id="hasilKontak" class="submission-result" aria-live="polite">
-					<h3>Data Kontak dari Basis Data</h3>
-					<?php if (count($dataKontak) > 0): ?>
-						<!-- Perulangan foreach untuk menampilkan data kontak. -->
-						<?php foreach ($dataKontak as $data): ?>
-							<section>
-								<!-- Data kontak ditampilkan di sini. -->
-								<p><strong>ID:</strong> <?= bersihkan($data["id"]); ?></p>
-								<p><strong>Nama:</strong> <?= bersihkan($data["nama"]); ?></p>
-								<p><strong>Email:</strong> <?= bersihkan($data["email"]); ?></p>
-								<p><strong>Semester:</strong> <?= bersihkan($data["semester"]); ?></p>
-								<p><strong>Tanggal Kunjungan:</strong> <?= bersihkan($data["tanggal"]); ?></p>
-								<p><strong>Jenis Pesan:</strong> <?= bersihkan($data["jenis_pesan"]); ?></p>
-								<p><strong>Topik yang Diminati:</strong> <?= bersihkan($data["minat"]); ?></p>
-								<p><strong>Program Studi:</strong> <?= bersihkan($data["prodi"]); ?></p>
-								<p><strong>Pesan:</strong> <?= nl2br(bersihkan($data["pesan"])); ?></p>
-							</section>
-						<?php endforeach; ?>
-					<?php else: ?>
-						<p>Belum ada data kontak yang tersimpan.</p>
-					<?php endif; ?>
-				</article>
+			<article id="hasilKontak" class="submission-result" aria-live="polite">
+				<h3>Data Kontak dari Basis Data</h3>
+				<?php if (count($dataKontak) > 0): ?>
+					<!-- Perulangan foreach untuk menampilkan data kontak. -->
+					<?php foreach ($dataKontak as $data): ?>
+						<section>
+							<!-- Data kontak ditampilkan di sini. -->
+							<p><strong>ID:</strong> <?= bersihkan($data["id"]); ?></p>
+							<p><strong>Nama:</strong> <?= bersihkan($data["nama"]); ?></p>
+							<p><strong>Email:</strong> <?= bersihkan($data["email"]); ?></p>
+							<p><strong>Semester:</strong> <?= bersihkan($data["semester"]); ?></p>
+							<p><strong>Tanggal Kunjungan:</strong> <?= bersihkan($data["tanggal"]); ?></p>
+							<p><strong>Jenis Pesan:</strong> <?= bersihkan($data["jenis_pesan"]); ?></p>
+							<p><strong>Topik yang Diminati:</strong> <?= bersihkan($data["minat"]); ?></p>
+							<p><strong>Program Studi:</strong> <?= bersihkan($data["prodi"]); ?></p>
+							<p><strong>Pesan:</strong> <?= nl2br(bersihkan($data["pesan"])); ?></p>
+						</section>
+					<?php endforeach; ?>
+				<?php else: ?>
+					<p>Belum ada data kontak yang tersimpan.</p>
+				<?php endif; ?>
+			</article>
 		</section>
 	</main>
 
