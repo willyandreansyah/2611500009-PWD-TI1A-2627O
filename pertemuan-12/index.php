@@ -169,52 +169,50 @@ function validasiRencanaKegiatan(array $data): string
 	return "";
 }
 
-function validasiKontak(array $data): string
-{
-	$panjangNama = mb_strlen($data["nama"], "UTF-8");
-	if ($panjangNama < 3 || $panjangNama > 50) {
-		return "Nama lengkap harus diisi 3 sampai 50 karakter.";
-	}
+// Validasi nama.
+if (strlen($nama) < 3 || strlen($nama) > 50) {
+$errors[] = "Nama harus diisi 3 sampai 50 karakter.";
+}
 
-	if (!preg_match('/^[^\s@]+@[^\s@]+\.[^\s@]+$/', $data["email"]) || !filter_var($data["email"], FILTER_VALIDATE_EMAIL)) {
-		return "Masukkan alamat email yang valid.";
-	}
+// Validasi email.
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+$errors[] = "Alamat email tidak valid.";
+}
 
-	$semester = filter_var($data["semester"], FILTER_VALIDATE_INT, ["options" => ["min_range" => 1, "max_range" => 14]]);
-	if ($data["semester"] === "" || $semester === false) {
-		return "Semester harus diisi dengan angka 1 sampai 14.";
-	}
+// Validasi semester.
+$semesterValid = filter_var($semesterForm, FILTER_VALIDATE_INT);
+if ($semesterValid === false || $semesterValid < 1 || $semesterValid > 14) {
+$errors[] = "Semester harus berupa angka 1 sampai 14.";
+}
 
-	if ($data["tanggal"] === "") {
-		return "Tanggal kunjungan harus diisi.";
-	}
-	if (!tanggalValid($data["tanggal"])) {
-		return "Format tanggal kunjungan tidak valid.";
-	}
+// Validasi tanggal.
+$tanggalValid = false;
+if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $tanggal)) {
+$bagianTanggal = explode("-", $tanggal);
+$tanggalValid = checkdate(
+(int) $bagianTanggal[1],
+(int) $bagianTanggal[2],
+(int) $bagianTanggal[0]
+);
+}
 
-	if (!in_array($data["jenis_pesan"], ["pertanyaan", "saran"], true)) {
-		return "Pilih jenis pesan.";
-	}
+if (!$tanggalValid) {
+$errors[] = "Tanggal kunjungan tidak valid.";
+}
 
-	if (count($data["minat"]) === 0) {
-		return "Pilih minimal satu topik yang diminati.";
-	}
-	foreach ($data["minat"] as $m) {
-		if (!in_array($m, ["HTML", "CSS"], true)) {
-			return "Topik yang diminati tidak valid.";
-		}
-	}
+// Validasi jenis pesan.
+if (!in_array($jenisPesan, ["pertanyaan", "saran"], true)) {
+$errors[] = "Jenis pesan tidak valid.";
+}
 
-	if (!in_array($data["prodi"], ["SI", "TI"], true)) {
-		return "Pilih program studi.";
-	}
+// Validasi program studi.
+if (!in_array($prodi, ["SI", "TI"], true)) {
+$errors[] = "Program studi tidak valid.";
+}
 
-	$panjangPesan = mb_strlen($data["pesan"], "UTF-8");
-	if ($panjangPesan === 0 || $panjangPesan > 300) {
-		return "Pesan harus diisi dan maksimal 300 karakter.";
-	}
-
-	return "";
+// Validasi pesan.
+if ($pesan === "" || strlen($pesan) > 300) {
+$errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
 }
 
 // Mengambil pesan kesalahan dari session, lalu menghapusnya agar hanya tampil sekali.
