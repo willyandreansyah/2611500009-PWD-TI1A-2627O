@@ -48,6 +48,7 @@ function tanggalValid(string $tanggal): bool
 //   $_SESSION["kontak"]           = data Kontak yang valid (array)
 //   $_SESSION["galat"]["kegiatan"] / ["kontak"] = pesan kesalahan (sekali tampil)
 // ---------------------------------------------------------------
+$errors = [];
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 	// Menentukan formulir mana yang dikirim melalui input tersembunyi "form_type".
 	$formType = ambilTeks("form_type");

@@ -6,3 +6,4 @@ Pada P12, yang saya lakukan adalah:
 2. Menyiapkan direktori dan lingkungan pengembangan pertemuan 12, pengujian: Memastikan layanan Apache dan MySQL berjalan
 3. Memeriksa kesiapan basis data dan tabel kontak P12, pengujian: Memastikan basis data `db_pwd_2611500009` dan tabel `tbl_kontak_2611500009` tersedia, dan memeriksa sembilan atribut tabel yaitu: id, nama, email, semester, tanggal, jenis_pesan, minat, prodi, dan pesan, dan memeriksa data kontak dapat ditampilkan melalui tab Browse.
 4. Mengaktifkan session pada halaman utama P12, pengujian: Memeriksa bagian awal `index.php` dan memastikan `session_start()` ditulis sebelum pemanggilan berkas lain dan sebelum keluaran HTML
+5. Menambahkan pemeriksaan metode POST pada P12, pengujian: Mengakses halaman P12 melalui peramban, dan memastikan halaman dapat ditampilkan tanpa menjalankan pemrosesan formulir. Selanjutnya, mengirim formulir menggunakan tombol kirim dan memastikan permintaan diproses melalui metode POST
