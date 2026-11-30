@@ -260,6 +260,7 @@ if ($stmt) {
 		unset($_SESSION["status_validasi"]);
 	}
 
+	mysqli_stmt_close($stmt);
 	// Pengikatan parameter dan eksekusi statement.
 } else {
 	$_SESSION["form_errors"] = [
