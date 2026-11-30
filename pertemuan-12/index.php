@@ -224,6 +224,11 @@ if ($pesan === "" || strlen($pesan) > 300) {
 	$errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
 }
 
+// Menyiapkan kueri INSERT.
+$sqlInsert = "INSERT INTO tbl_kontak_2611500009
+(nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+
 // Mengambil pesan kesalahan dari session, lalu menghapusnya agar hanya tampil sekali.
 $galatKegiatan = $_SESSION["galat"]["kegiatan"] ?? "";
 $galatKontak = $_SESSION["galat"]["kontak"] ?? "";
