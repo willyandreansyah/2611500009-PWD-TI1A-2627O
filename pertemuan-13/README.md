@@ -75,3 +75,28 @@ Hasil pemeriksaan:
 - Primary key dan AUTO_INCREMENT sesuai: Ya
 - Record kontak tersedia: Ya
 Catatan: Tidak ada
+## D.3 Pengujian Tautan Edit dan Pengiriman Primary Key
+
+**Hasil pemeriksaan tautan Edit:**
+
+| ID Record | Tautan Edit | Parameter ID pada URL |   Hasil  |
+|     1     |   Dipilih   |        `id=1`         |  Sesuai  |
+|     2     |   Dipilih   |        `id=2`         |  Sesuai  |
+
+**Contoh URL yang dihasilkan:**
+
+- Record ID 1: `index.php?id=1#contact`
+- Record ID 2: `index.php?id=2#contact`
+
+**Catatan hasil pengujian:**
+
+- Menguji tampilan record ID yang dipilih pada localhost dan memastikan bahwa URL yang dihasilkan sesuai dengan record ID yang dipilih
+
+**Status pengujian:**
+
+- Berhasil
+
+**Catatan kendala:**
+
+- Tidak ada
+
