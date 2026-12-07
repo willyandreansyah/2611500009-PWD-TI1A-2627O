@@ -200,6 +200,141 @@ section {
   cursor: pointer;
 }
 
+/* Formulir Kontak: kotak putih dengan penanda warna di sisi kiri */
+#contact form {
+  position: relative;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  padding: 16px 20px;
+  margin-top: 44px; /* ruang untuk judul formulir */
+}
+
+#contact form.form-tambah {
+  border-left: 4px solid #003366;
+}
+
+#contact form.form-edit {
+  border-left: 4px solid #c2741a;
+}
+
+/* Judul formulir dibuat lewat CSS (tanpa mengubah HTML) */
+#contact form::before {
+  position: absolute;
+  top: -34px;
+  left: -4px;
+  font-size: 1.17em;
+  font-weight: bold;
+  color: #003366;
+}
+
+#contact form.form-tambah::before {
+  content: "Formulir Kontak";
+}
+
+#contact form.form-edit::before {
+  content: "Formulir Edit Data Kontak";
+}
+
+#contact .form-group > p {
+  margin: 0 0 4px;
+  color: #374151;
+}
+
+#contact form .form-group input[type="radio"],
+#contact form .form-group input[type="checkbox"] {
+  margin: 4px 4px 4px 0;
+}
+
+#contact form .form-group label[for="pertanyaan"],
+#contact form .form-group label[for="saran"],
+#contact form .form-group label[for="minat-html"],
+#contact form .form-group label[for="minat-css"] {
+  margin-right: 8px;
+}
+
+/* Data kontak dalam bentuk kartu (grid pada #hasilKontak) */
+#hasilKontak {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+#hasilKontak > h3,
+#hasilKontak > p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+#hasilKontak > h3 {
+  color: #003366;
+  border-bottom: 2px solid #003366;
+  padding-bottom: 6px;
+  margin-bottom: 4px;
+}
+
+/* Kartu: susunan vertikal agar ID bisa dipindah ke atas lewat order */
+#hasilKontak > section {
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 12px;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+/* Seluruh teks kartu seragam: ukuran, tebal, warna, dan jarak sama */
+#hasilKontak > section p,
+#hasilKontak > section strong,
+#hasilKontak > section a {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+#hasilKontak > section p {
+  margin: 0;
+  padding: 3px 0;
+  color: #111827;
+  text-align: left;
+}
+
+#hasilKontak > section strong {
+  font-weight: bold;
+}
+
+/* ID (paragraf ke-2) dipindah ke paling atas, dengan garis pemisah */
+#hasilKontak > section p:nth-child(2) {
+  order: -1;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #e6e6e6;
+}
+
+/* Tombol Edit (paragraf ke-1) berada tepat di bawah ID */
+#hasilKontak > section p:first-child {
+  padding: 0 0 8px;
+}
+
+#hasilKontak > section p:first-child a {
+  display: inline-block;
+  background-color: #1f4e78;
+  color: #ffffff;
+  font-weight: bold;
+  text-decoration: none;
+  padding: 4px 10px;
+  border-radius: 3px;
+}
+
+/* Garis pemisah di atas Pesan */
+#hasilKontak > section p:last-child {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid #e6e6e6;
+}
+
 /* Footer */
 footer {
   background-color: #003366;
@@ -247,6 +382,10 @@ footer p {
     grid-column: 1 / -1;
   }
   
+  #hasilKontak {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
   #navMenu {
     display: flex;
     flex-direction: row;
@@ -254,5 +393,11 @@ footer p {
 
   .nav-toggle {
     display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  #hasilKontak {
+    grid-template-columns: repeat(6, 1fr);
   }
 }

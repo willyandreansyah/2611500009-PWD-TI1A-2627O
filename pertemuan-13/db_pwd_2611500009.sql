@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Nov 30, 2026 at 07:15 AM
+-- Generation Time: Dec 07, 2026 at 04:15 PM
 -- Server version: 8.0.30
 -- PHP Version: 8.1.10
 
@@ -49,7 +49,9 @@ INSERT INTO `tbl_kontak_2611500009` (`id`, `nama`, `email`, `semester`, `tanggal
 (3, 'Barul', 'barul@gmail.com', 1, '2026-11-30', 'pertanyaan', 'HTML, CSS', 'SI', 'edan'),
 (4, 'Nagi', 'haihai@gmail.com', 8, '2026-11-30', 'pertanyaan', 'HTML, CSS', 'TI', 'Mang Eak'),
 (5, 'Koibuchi', 'koibuchisan@gmail.com', 1, '2026-11-30', 'pertanyaan', 'HTML', 'TI', 'wleowleowleo'),
-(6, 'Momoka', 'momoka@gmail.com', 1, '2026-11-30', 'pertanyaan', 'HTML, CSS', 'TI', 'gelo');
+(6, 'Momoka', 'momoka@gmail.com', 1, '2026-11-30', 'pertanyaan', 'HTML, CSS', 'TI', 'gelo'),
+(7, 'Bakso', 'bakso@gmail.com', 1, '2026-12-03', 'pertanyaan', 'HTML, CSS', 'TI', 'nak bakso'),
+(8, 'Changli', 'changli@gmail.com', 1, '2026-12-07', 'saran', 'HTML, CSS', 'TI', 'Nak mie ayam');
 
 --
 -- Indexes for dumped tables
@@ -69,7 +71,7 @@ ALTER TABLE `tbl_kontak_2611500009`
 -- AUTO_INCREMENT for table `tbl_kontak_2611500009`
 --
 ALTER TABLE `tbl_kontak_2611500009`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT COMMENT 'Identitas unik setiap data kontak.', AUTO_INCREMENT=7;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT COMMENT 'Identitas unik setiap data kontak.', AUTO_INCREMENT=9;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
