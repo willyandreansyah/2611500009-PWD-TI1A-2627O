@@ -208,7 +208,7 @@ SELECT * FROM tbl_kontak_2611500009 WHERE id = ?
 
 -Tidak ada
 
-## G. 2 Pengolahan Data Minat untuk Checkbox
+## G.2 Pengolahan Data Minat untuk Checkbox
 
 **Kode pengolahan:**
 
@@ -342,3 +342,9 @@ pada P14.
 **Catatan kendala:**
 
 - Tidak ada
+
+## Penyempurnaan Tampilan Formulir dan Penyajian Data Kontak Dalam Bentuk Kartu yang Responsif
+
+**Catatan hasil pengujian:**
+
+- Mengubah tampilan formulir kontak (`style.css`) supaya lebih rapi dan mudah dilihat, mengujinya dengan cara membuka aplikasi halaman formulir kontak P13 dan mengecek bahwa jika di mode tambah memiliki tampilan garis biru di samping kiri dan jika di mode edit memiliki tampilan garis orange di samping kiri juga, dan mengubah penyajian data kontak ke dalam bentuk kartu yang responsif
