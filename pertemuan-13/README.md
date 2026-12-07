@@ -79,9 +79,10 @@ Catatan: Tidak ada
 
 **Hasil pemeriksaan tautan Edit:**
 
-| ID Record | Tautan Edit | Parameter ID pada URL |   Hasil  |
-|     1     |   Dipilih   |        `id=1`         |  Sesuai  |
-|     2     |   Dipilih   |        `id=2`         |  Sesuai  |
+| ID Record | Tautan Edit | Parameter ID pada URL | Hasil |
+| --- | --- | --- | --- |
+| 1 | Dipilih | `id=1` | Sesuai |
+| 2 | Dipilih | `id=2` | Sesuai |
 
 **Contoh URL yang dihasilkan:**
 
@@ -100,3 +101,30 @@ Catatan: Tidak ada
 
 - Tidak ada
 
+## E.4 Pengujian Penerimaan dan Validasi Primary Key melalui GET
+
+**Hasil pengujian:**
+
+| Parameter ID | Kondisi yang Diuji | Hasil Aktual |
+| ------------ | ------------------------ | ------------------------ |
+| `1` | Bilangan bulat positif | Lolos validasi |
+| `abc` | Bukan bilangan bulat | Ditolak|
+| `0` | Di bawah batas minimal 1 | Ditolak |
+
+**Contoh URL yang diuji:**
+
+- ID valid: `index.php?id=1#contact`
+- ID tidak valid: `index.php?id=abc#contact`
+- ID tidak valid: `index.php?id=0#contact`
+
+**Catatan hasil pengujian:**
+
+- Menguji nilai ID valid dengan localhost, pilih ID dan pastikan URL memuat ID yang dipilih. Ubah nilai ID tersebut menjadi abc atau 0 dan pastikan muncul pesan `ID data tidak valid`
+
+**Status pengujian:**
+
+- Berhasil
+
+**Catatan kendala:**
+
+- Tidak ada

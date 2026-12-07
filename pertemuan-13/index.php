@@ -32,6 +32,26 @@ function tanggalValid(string $tanggal): bool
 	return $d !== false && $d->format("Y-m-d") === $tanggal;
 }
 
+// P13: Menerima dan memvalidasi ID record melalui GET.
+$pesanEdit = "";
+$dataEdit = null;
+if (isset($_GET["id"])) {
+	// Memastikan parameter ID berupa teks.
+	$idInput = is_string($_GET["id"]) ? trim($_GET["id"]) : "";
+
+	// Memvalidasi ID sebagai bilangan bulat positif.
+	$idValid = filter_var(
+		$idInput,
+		FILTER_VALIDATE_INT,
+		["options" => ["min_range" => 1]]
+	);
+
+	if ($idValid === false) {
+		$pesanEdit = "ID data tidak valid.";
+	} else {
+		// Proses pengambilan satu record berdasarkan ID.
+	}
+}
 // ---------------------------------------------------------------
 // P12: Pemrosesan formulir (POST) dengan pola yang sama untuk
 // formulir Kontak dan formulir Rencana Kegiatan:
@@ -624,6 +644,10 @@ $labelKegiatan = [
 				<button type="submit">Kirim</button>
 				<button type="reset">Batal</button>
 			</form>
+
+			<?php if (isset($_GET["id"])): ?>
+				<p><?= bersihkan($pesanEdit); ?></p>
+			<?php endif; ?>
 
 			<article id="hasilKontak" class="submission-result" aria-live="polite">
 				<h3>Data Kontak dari Basis Data</h3>
