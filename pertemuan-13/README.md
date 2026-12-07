@@ -16,9 +16,13 @@ Status pemeriksaan: Berhasil
 Catatan kendala: Tidak ada
 pertemuan - 13 \ README.md.
 ## B.2 Pemeriksaan Struktur Direktori dan Lingkungan Pengembangan
+
 **Lokasi direktori proyek:**
+
 `D:\laragon\www\PWD\2627o\ti1a\2611500009-PWD-TI1A-2627O\pertemuan-13`
+
 **Hasil pemeriksaan struktur direktori:**
+
 - `index.php`: Sesuai
 - `fungsi.php`: Tersedia
 - `koneksi.php`: Tersedia
@@ -27,20 +31,47 @@ pertemuan - 13 \ README.md.
 - `README.md`: Tersedia
 - `db_pwd_nim.sql`: Tersedia
 - Direktori `img/` dan berkas `foto-profil.jpg`: Tersedia
+
 **Hasil pemeriksaan layanan:**
+
 - Apache: Berjalan
 - MySQL: berjalan
+
 **Alamat aplikasi P13:**
+
 `http://localhost/PWD/2627o/ti1a/2611500009-PWD-TI1A-2627O/pertemuan-13/`
+
 **Hasil pengujian aplikasi:**
+
 - Halaman utama: Dapat diakses
 - Tampilan profil dan navigasi: Sesuai
 - Formulir Kontak: Dapat ditampilkan
 - Penyajian data kontak: Data berhasil ditampilkan
+
 **Catatan hasil pemeriksaan:**
+
 - Aplikasi P13 dapat dijalankan melalui localhost. Data kontak dari tabel `tbl_kontak_2611500009` berhasil
 ditampilkan. Formulir tambah juga dapat digunakan untuk menyimpan data kontak baru.
+
 **Status pemeriksaan:**
+
 - Berhasil
+
 **Catatan kendala:**
+
 - Tidak ada
+
+## B.3 Pemeriksaan Basis Data dan Tabel Kontak
+- Nama basis data: `db_pwd_2611500009`
+- Nama tabel: `tbl_kontak_2611500009`
+- Atribut primary key: id
+- Tipe data id: INT
+- AUTO_INCREMENT: Ya
+- Jumlah record saat pemeriksaan: 7
+- Record yang tersedia untuk pengujian: 7
+Hasil pemeriksaan:
+- Basis data tersedia: Ya
+- Tabel kontak tersedia: Ya
+- Primary key dan AUTO_INCREMENT sesuai: Ya
+- Record kontak tersedia: Ya
+Catatan: Tidak ada
