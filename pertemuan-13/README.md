@@ -309,3 +309,36 @@ Hasil larik: `["HTML", "CSS"]`
 **Catatan kendala:**
 
 - Tidak ada
+
+## G.5 Pengujian Mode Formulir Tambah dan Edit
+
+### 1. Mode Tambah
+
+- Tombol Kirim: Ditampilkan
+- Tombol Batal: Ditampilkan
+- Validasi JavaScript: Berfungsi
+
+### 2. Mode Edit
+
+- Data awal formulir: Sesuai
+- Tombol Kirim: Tidak ditampilkan
+- Tombol Batal: Tidak ditampilkan
+- Keterangan penyimpanan perubahan P14: Ditampilkan
+- Pengiriman formulir edit: Dicegah
+
+**Catatan hasil pengujian:**
+
+- Membuka halaman aplikasi melalui mode tambah dan memastikan formulir menampilkan tombol Kirim dan Batal, Memeriksa validasi javascript formulir tambah berjalan sebagaimana mestinya. Memilih tautan Edit pada salah satu record yang tersedia (contohnya ID 1) dan memastikan formulir menampilkan data awal sesuai record yang dipilih, memastikan tombol Kirim dan Batal tidak ditampilkan pada mode Edit. Memastikan keterangan bahwa penyimpanan perubahan akan diterapkan pada P14 ditampilkan, dan memastikan formulir Edit tidak mengirimkan perubahan ketika mekanisme submit dipicu
+
+**Batas implementasi P13:**
+
+Formulir edit belum memiliki mekanisme penyimpanan perubahan. Operasi UPDATE akan dikembangkan
+pada P14.
+
+**Status pengujian:**
+
+- Berhasil
+
+**Catatan kendala:**
+
+- Tidak ada
