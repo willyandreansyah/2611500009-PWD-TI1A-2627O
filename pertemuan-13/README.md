@@ -275,3 +275,37 @@ Hasil larik: `["HTML", "CSS"]`
 
 - Tidak ada
 
+## G.4 Pengujian Prefill Radio, Checkbox, dan Select
+
+**Data pilihan pada record yang diuji:**
+
+- ID record: 1
+- Jenis pesan: Saran
+- Minat: HTML, CSS
+- Program studi: Teknik Informatika
+
+**Hasil pemeriksaan formulir edit:**
+
+| Elemen | Data pada record | Hasil tampilan |
+| -------------------- | ----------------------- | --------------------- |
+| Radio jenis pesan | Saran | Sesuai |
+| Checkbox HTML | Dipilih | Sesuai |
+| Checkbox CSS | Dipilih | Sesuai |
+| Select program studi | Teknik Informatika | Sesuai |
+
+**Pemeriksaan formulir tambah:**
+
+- Radio jenis pesan: Saran
+- Checkbox minat: HTML, CSS
+- Select program studi: Teknik Informatika
+**Catatan hasil pengujian:**
+
+- Membuka formulir edit melalui tautan Edit pada record yang memiliki data pilihan. Memeriksa apakah radio jenis pesan, checkbox minat, dan select program studi menampilkan pilihan sesuai dengan data record. Setelah itu, membuka formulir tambah dan memastikan pilihan sebelumnya dari old input tetap dapat digunakan apabila tersedia
+
+**Status pengujian:**
+
+- Berhasil
+
+**Catatan kendala:**
+
+- Tidak ada
