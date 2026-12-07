@@ -208,3 +208,38 @@ SELECT * FROM tbl_kontak_2611500009 WHERE id = ?
 
 -Tidak ada
 
+## G. 2 Pengolahan Data Minat untuk Checkbox
+
+**Kode pengolahan:**
+
+```php
+$minatForm = $recordDitemukan
+? array_map("trim", explode(",", $dataEdit["minat"]))
+: ($oldInput["minat"] ?? []);
+```
+
+**Hasil pemeriksaan kode:**
+
+- Sumber data mode edit: `$dataEdit["minat"]`
+- Pemisah data: koma (`,`)
+- Fungsi pemisah teks: `explode()`
+- Fungsi penghapus spasi: `array_map("trim", ...)`
+- Sumber data mode tambah: `$oldInput["minat"]`
+
+**Contoh perubahan data:**
+
+Data teks: `HTML, CSS`
+Hasil larik: `["HTML", "CSS"]`
+
+**Catatan hasil pemeriksaan:**
+
+- Memeriksa penempatan deklarasi `$minatForm` setelah deklarasi `$nilaiForm`. Memastikan ketika record ditemukan, data minat dari `$dataEdit` diubah menjadi larik menggunakan `explode()` dan `array_map("trim", ...)`. Memastikan ketika record tidak ditemukan, pilihan minat tetap menggunakan `$oldInput["minat"]` atau larik kosong jika tidak tersedia.
+
+**Status pemeriksaan:**
+
+- Sesuai
+
+**Catatan kendala:**
+
+- Tidak ada
+
