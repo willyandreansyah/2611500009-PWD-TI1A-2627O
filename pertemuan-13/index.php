@@ -331,6 +331,12 @@ unset($_SESSION["kegiatan_errors"]);
 unset($_SESSION["kegiatan_status"]);
 unset($_SESSION["kegiatan_old_input"]);
 
+// P13: Menentukan mode formulir dan status record.
+$modeEdit = isset($_GET["id"]);
+$recordDitemukan = ($dataEdit !== null);
+// Menentukan sumber nilai awal formulir.
+$nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
+
 // P6: PHP dasar dan pemrograman sisi peladen
 // Bagian 1: Variabel dan konstanta
 $nim = "2611500009";
