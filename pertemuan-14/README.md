@@ -461,3 +461,19 @@ pesan, minat, program studi, dan pesan.
 **Catatan kendala:**
 
 - Tidak ada
+
+## G.2 Penyusunan Kueri UPDATE
+
+- Nama tabel: `tbl_kontak_2611500009`
+- Variabel kueri: `$sqlUpdate`
+- Jumlah atribut yang diperbarui: 8
+- Kondisi record: `WHERE id = ?`
+- Penggabungan pilihan minat: `implode(", ", $minatValid)`
+
+**Hasil pemeriksaan aktual:**
+
+- Memeriksa bahwa kueri menggunakan satu tabel, memiliki delapan kolom yang diperbarui, dan menggunakan primary key pada kondisi WHERE. Memastikan `$minat` dibentuk sebelum digunakan sebagai parameter UPDATE
+
+**Status:** 
+
+- Selesai
