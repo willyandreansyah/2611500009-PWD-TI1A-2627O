@@ -576,3 +576,24 @@ pesan, minat, program studi, dan pesan.
 **Status:**
 
 - Selesai
+
+# H.2 Penentuan Tujuan Redirect
+
+- Variabel pemeriksaan: `$updateGagal`
+- Kondisi: Aksi `update` dan terdapat pesan kesalahan.
+- Tujuan ketika UPDATE gagal: `index.php?id={id}#contact`
+- Tujuan ketika UPDATE berhasil: `index.php#contact`
+- Fungsi redirect: `header()`
+- Penghentian pemrosesan: `exit`
+
+**Hasil pemeriksaan aktual:**
+
+- Memeriksa kondisi `$updateGagal`, kedua kemungkinan nilai `$tujuan`, serta posisi `header()` dan `exit`
+
+**Status:** 
+
+- Selesai
+
+**Catatan kendala:**
+
+- Tidak ada
