@@ -477,3 +477,18 @@ pesan, minat, program studi, dan pesan.
 **Status:** 
 
 - Selesai
+
+## G.3 Persiapan Kueri UPDATE
+
+- Fungsi: `mysqli_prepare()`
+- Koneksi: `$koneksi`
+- Kueri: `$sqlUpdate`
+- Variabel statement: `$stmtUpdate`
+
+**Hasil pemeriksaan aktual:**
+
+-  Memeriksa bahwa `mysqli_prepare()` menggunakan koneksi `$koneksi` dan kueri `$sqlUpdate`. Memastikan hasilnya disimpan pada `$stmtUpdate`.
+
+**Status:** 
+
+- Selesai

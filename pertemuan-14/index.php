@@ -206,6 +206,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 			$sqlUpdate = "UPDATE tbl_kontak_2611500009 SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan =
 				?, minat = ?, prodi = ?, pesan = ? WHERE id = ?";
 
+			$stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate);
+
 			// Menyiapkan kueri INSERT.
 			$sqlInsert = "INSERT INTO tbl_kontak_2611500009
 						(nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
