@@ -438,3 +438,26 @@ pesan, minat, program studi, dan pesan.
 **Catatan kendala:**
 
 - Tidak ada
+
+## G.1 Pemeriksaan Keberadaan Record
+
+- Berkas: `index.php`
+- Variabel kueri: `$sqlCek`
+- Tabel: `tbl_kontak_2611500009`
+- Kondisi pencarian: `WHERE id = ?`
+- Variabel statement: `$stmtCek`
+- Variabel hasil pemeriksaan: `$recordAda`
+- Parameter: `$idUpdate`
+- Tipe parameter: `i`
+
+**Hasil pemeriksaan aktual:**
+
+- Memeriksa kode dan memastikan kueri menggunakan `SELECT id FROM tbl_kontak_2611500009 WHERE id = ?` bukan menggabungkan nilai primary key langsung ke dalam SQL. Memastikan parameter yang diikat adalah `$idUpdate` dengan tipe i
+
+**Status:** 
+
+- Selesai
+
+**Catatan kendala:**
+
+- Tidak ada
