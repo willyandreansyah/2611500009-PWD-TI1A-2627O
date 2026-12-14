@@ -177,7 +177,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 		];
 
 		if (count($errors) > 0) {
-			// Validasi gagal: simpan pesan kesalahan dan input lama, JANGAN INSERT.
+			// Menyimpan pesan kesalahan dan input lama ke session.
 			$_SESSION["form_errors"] = $errors;
 			$_SESSION["old_input"] = $oldInput;
 			unset($_SESSION["status_validasi"]);

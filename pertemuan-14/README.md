@@ -418,3 +418,23 @@ pesan, minat, program studi, dan pesan.
 **Catatan kendala:**
 
 - Tidak ada
+
+## F.5 Penanganan Kesalahan Validasi
+
+- Pemeriksaan kesalahan: `count($errors) > 0`
+- Session pesan kesalahan: `$_SESSION["form_errors"]`
+- Session nilai masukan: `$_SESSION["old_input"]`
+- Penghapusan pesan keberhasilan sebelumnya: `unset($_SESSION["status_validasi"])`
+- Proses penyimpanan hanya dilanjutkan jika tidak terdapat kesalahan.
+
+**Hasil pemeriksaan aktual:**
+
+- Memeriksa bahwa kesalahan validasi menyebabkan pesan kesalahan dan nilai masukan disimpan ke session. Memastikan proses UPDATE maupun CREATE hanya dijalankan ketika `$errors` kosong
+
+**Status:**
+
+- Selesai
+
+**Catatan kendala:**
+
+- Tidak ada
