@@ -555,3 +555,24 @@ pesan, minat, program studi, dan pesan.
 **Catatan kendala:**
 
 - Tidak ada
+
+## H.1 Memahami Pola PRG
+
+- Metode pengiriman formulir: POST
+- Metode setelah redirect: GET
+- Fungsi redirect: `header()`
+- Penghentian pemrosesan: `exit`
+- Penyimpanan pesan sementara: Session
+
+**Hasil pemeriksaan aktual:**
+
+1. Kirim Formulir (POST)
+2. Validasi & Proses Data
+3. Simpan Pesan di Session
+4. Tentukan Redirect
+5. Minta Halaman Ulang (GET)
+6. Tampilkan Hasil
+
+**Status:**
+
+- Selesai
