@@ -492,3 +492,19 @@ pesan, minat, program studi, dan pesan.
 **Status:** 
 
 - Selesai
+
+## G.4 Pengikatan Parameter UPDATE
+
+- Fungsi: `mysqli_stmt_bind_param()`
+- Statement: `$stmtUpdate`
+- String tipe: `ssisssssi`
+- Jumlah parameter: 9
+- Primary key: `$idUpdate`
+
+**Hasil pemeriksaan aktual:**
+
+- Memeriksa urutan variabel yang diikat agar sama dengan urutan placeholder pada `$sqlUpdate`. Memastikan tipe parameter dan jumlah placeholder sesuai
+
+**Status:** 
+
+- Selesai
