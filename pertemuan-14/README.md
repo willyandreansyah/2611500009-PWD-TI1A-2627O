@@ -508,3 +508,20 @@ pesan, minat, program studi, dan pesan.
 **Status:** 
 
 - Selesai
+
+## G.5 Eksekusi Kueri UPDATE
+
+- Fungsi eksekusi: `mysqli_stmt_execute()`
+- Statement: `$stmtUpdate`
+- Pesan keberhasilan: `$_SESSION["status_validasi"]`
+- Pesan kegagalan: `$_SESSION["form_errors"]`
+- Pemertahanan nilai masukan: `$_SESSION["old_input"]`
+- Penutupan statement: `mysqli_stmt_close()`
+
+**Hasil pemeriksaan aktual:**
+
+- Memeriksa struktur kode dan Memastikan pemanggilan `mysqli_stmt_execute()` dilakukan setelah parameter diikat. Pengujian keberhasilan UPDATE dilakukan setelah seluruh alur pemrosesan dan redirect selesai dikembangkan.
+
+**Status:** 
+
+- Selesai
