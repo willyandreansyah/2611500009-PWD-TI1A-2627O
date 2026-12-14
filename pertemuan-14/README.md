@@ -357,3 +357,22 @@ Materi yang telah dipelajari:
 **Catatan kendala:**
 
 - Tidak ada
+
+## F.2 Normalisasi Data Masukan
+
+- Normalisasi teks: `trim()`
+- Pembatasan checkbox: `in_array()` dengan nilai `HTML` dan `CSS`
+- Penghapusan duplikasi: `array_unique()`
+- Penyusunan ulang indeks: `array_values()`
+
+**Hasil pemeriksaan aktual:**
+
+- Memeriksa bahwa normalisasi teks menggunakan `trim()` dan nilai checkbox telah dibatasi serta dihilangkan duplikasinya
+
+**Status:** 
+
+- Selesai
+
+**Catatan kendala:**
+
+- Tidak ada
