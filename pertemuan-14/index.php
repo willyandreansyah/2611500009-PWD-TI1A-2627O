@@ -127,33 +127,18 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 	if ($formType === "contact") {
 		$anchor = "contact";
 
-		// Mengambil data teks dari formulir.
-		$nama = is_string($_POST["nama"] ?? null)
-			? trim($_POST["nama"])
-			: "";
-		$email = is_string($_POST["email"] ?? null)
-			? trim($_POST["email"])
-			: "";
-		$semesterForm = is_string($_POST["semester"] ?? null)
-			? trim($_POST["semester"])
-			: "";
-		$tanggal = is_string($_POST["tanggal"] ?? null)
-			? trim($_POST["tanggal"])
-			: "";
-		$jenisPesan = is_string($_POST["jenis_pesan"] ?? null)
-			? trim($_POST["jenis_pesan"])
-			: "";
-		$prodi = is_string($_POST["prodi"] ?? null)
-			? trim($_POST["prodi"])
-			: "";
-		$pesan = is_string($_POST["pesan"] ?? null)
-			? trim($_POST["pesan"])
-			: "";
+		// Mengambil data teks dari formulir tambah maupun edit
+		$nama = is_string($_POST["nama"] ?? null) ? trim($_POST["nama"]) : "";
+		$email = is_string($_POST["email"] ?? null) ? trim($_POST["email"]) : "";
+		$semesterForm = is_string($_POST["semester"] ?? null) ? trim($_POST["semester"]) : "";
+		$tanggal = is_string($_POST["tanggal"] ?? null) ? trim($_POST["tanggal"]) : "";
+		$jenisPesan = is_string($_POST["jenis_pesan"] ?? null) ? trim($_POST["jenis_pesan"]) : "";
+		$prodi = is_string($_POST["prodi"] ?? null) ? trim($_POST["prodi"]) : "";
+		$pesan = is_string($_POST["pesan"] ?? null) ? trim($_POST["pesan"]) : "";
 
 		// Mengambil data checkbox.
 		$minatInput = $_POST["minat"] ?? [];
 		$minatValid = [];
-
 		if (is_array($minatInput)) {
 			foreach ($minatInput as $pilihan) {
 				if (is_string($pilihan) && in_array($pilihan, ["HTML", "CSS"], true)) {
@@ -161,6 +146,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 				}
 			}
 		}
+		$minatValid = array_values(array_unique($minatValid));
 
 		// Validasi nama.
 		if (mb_strlen($nama, "UTF-8") < 3 || mb_strlen($nama, "UTF-8") > 50) {

@@ -336,3 +336,24 @@ Materi yang telah dipelajari:
 
 - Tidak ada
 
+## F.1 Pengambilan Data Masukan Formulir
+
+- Berkas: `index.php`
+- Sumber data: `$_POST`
+- Data teks: nama, email, semester, tanggal, jenis pesan, program studi, dan pesan.
+- Data checkbox: `minat`
+- Pemeriksaan tipe data: `is_string()` dan `is_array()`
+- Pembatasan pilihan checkbox: `HTML` dan `CSS`
+- Penghapusan pilihan ganda: `array_unique()`
+
+**Hasil pemeriksaan aktual:**
+
+- Memeriksa kode dan memastikan seluruh elemen formulir diambil melalui `$_POST`. Memastikan data teks diperiksa menggunakan `is_string()` dan `trim()`, sedangkan data checkbox diperiksa sebagai larik serta dibatasi pada nilai yang diizinkan
+
+**Status:** 
+
+- Selesai
+
+**Catatan kendala:**
+
+- Tidak ada
