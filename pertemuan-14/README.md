@@ -226,3 +226,36 @@ Materi yang telah dipelajari:
 **Catatan kendala:**
 
 - Tidak ada
+
+## D.4 Pemisahan Tombol Formulir Tambah dan Edit
+
+**Hasil pemeriksaan formulir tambah:**
+
+- Tombol Kirim: Ditampilkan
+- Tombol Batal: Ditampilkan
+
+**Hasil pemeriksaan formulir edit:**
+
+- Tombol Simpan Perubahan: Ditampilkan
+- Tautan Batal: Ditampilkan
+- Tujuan tautan Batal: Sesuai
+
+**Hasil pemeriksaan record tidak ditemukan:**
+
+- Tombol pengiriman formulir: Tidak ditampilkan
+
+**Catatan hasil pengujian:**
+
+- Membuka aplikasi melalui localhost dan melakukan pemeriksaan sebagai berikut:
+1. Pada mode tambah, memastikan tombol Kirim dan Batal ditampilan
+2. Pada mode edit dengan record yang ditemukan, memastikan tombol Simpan Perubahan dan tautan Batal ditampikan
+3. Pada mode edit dengan record yang tidak ditemukan, memastikan tombol pengiriman tidak ditampilkan
+4. Klik tautan Batal pada mode edit dan memastikan peramban kembali ke `index.php#contact`
+
+**Status:**
+
+- Selesai
+
+**Catatan kendala:**
+
+- Tidak ada

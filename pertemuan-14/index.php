@@ -78,7 +78,7 @@ if (isset($_GET["id"])) {
 		}
 	}
 
-	mysqli_stmt_close($stmtEdit);
+	// mysqli_stmt_close($stmtEdit);
 }
 // ---------------------------------------------------------------
 // P12: Pemrosesan formulir (POST) dengan pola yang sama untuk
@@ -687,12 +687,10 @@ $labelKegiatan = [
 						placeholder="Tulis pesan Anda"
 						required><?= bersihkan($nilaiForm["pesan"] ?? "") ?></textarea>
 				</div>
-				<?php if ($modeEdit): ?>
-					<p>
-						Formulir edit sedang dalam tahap penyajian data.
-						Penyimpanan perubahan akan diterapkan pada P14.
-					</p>
-				<?php else: ?>
+				<?php if ($modeEdit && $recordDitemukan): ?>
+					<button type="submit">Simpan Perubahan</button>
+					<a href="index.php#contact">Batal</a>
+				<?php elseif (!$modeEdit): ?>
 					<button type="submit">Kirim</button>
 					<button type="reset">Batal</button>
 				<?php endif; ?>
