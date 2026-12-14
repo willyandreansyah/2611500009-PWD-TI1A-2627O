@@ -309,4 +309,30 @@ Materi yang telah dipelajari:
 
 - Memeriksa bahwa kode validasi primary key berada setelah pemeriksaan aksi dan sebelum pemrosesan data formulir. Memastikan validasi hanya dijalankan untuk aksi update, bukan untuk aksi tambah
 
-**Status:** [Selesai/Belum selesai]
+**Status:**
+
+- Selesai
+
+## E.4 Pemeriksaan Penanganan Permintaan Tidak Valid
+
+**Hasil pemeriksaan kode:**
+
+- Aksi formulir tidak valid: Ditangani
+- Primary key tidak valid: Ditangani
+- Pesan kesalahan disimpan melalui session: Ya
+- Redirect dilakukan: Ya
+- Pemrosesan dihentikan menggunakan `exit`: Ya
+- Urutan pemeriksaan: Sesuai
+
+**Catatan hasil pemeriksaan:**
+
+- Memeriksa kembali urutan kode, nama variabel, kondisi pemeriksaan, pesan kesalahan, dan tujuan redirect. Memastikan setiap kondisi tidak valid diikuti exit sehingga pemrosesan tidak berlanjut ke pengambilan data formulir
+
+**Status:** 
+
+- Selesai
+
+**Catatan kendala:**
+
+- Tidak ada
+
