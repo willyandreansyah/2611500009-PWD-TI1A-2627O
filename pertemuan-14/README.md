@@ -525,3 +525,33 @@ pesan, minat, program studi, dan pesan.
 **Status:** 
 
 - Selesai
+
+## G.6 Penanganan Hasil dan Kegagalan UPDATE
+
+**Hasil pemeriksaan kode:**
+
+- Record tidak ditemukan atau tidak dapat diperiksa: Ditangani
+- Kueri UPDATE gagal disiapkan: Ditangani
+- Eksekusi UPDATE gagal: Ditangani
+- Eksekusi UPDATE berhasil: Ditangani
+- Nilai masukan dipertahankan ketika gagal: Ya
+- Statement ditutup: Ya
+- Kode CREATE P13 tetap dipertahankan: Ya
+
+**Catatan hasil pemeriksaan:**
+
+1. Pemeriksaan keberadaan record dilakukan sebelum UPDATE.
+2. Kueri UPDATE menggunakan `WHERE id = ?`.
+3. Seluruh sembilan parameter diikat dengan tipe `"ssisssssi"`.
+4. Hasil eksekusi berhasil dan gagal ditangani.
+5. Kegagalan persiapan statement juga ditangani.
+6. Statement ditutup setelah digunakan.
+7. Kode CREATE tetap tersedia pada cabang else.
+
+**Status:** 
+
+- Selesai
+
+**Catatan kendala:**
+
+- Tidak ada
