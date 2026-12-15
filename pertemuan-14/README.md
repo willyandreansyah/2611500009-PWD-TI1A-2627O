@@ -651,3 +651,24 @@ pesan, minat, program studi, dan pesan.
 **Catatan kendala:**
 
 - Tidak ada
+
+## I.1 Penyimpanan Nilai Masukan ke Session
+
+**Hasil pemeriksaan kode:**
+
+- Validasi gagal: Tersedia
+- Record tidak ditemukan: Tersedia
+- Kueri UPDATE gagal disiapkan: Tersedia
+- Eksekusi UPDATE gagal: Tersedia
+
+**Catatan hasil pemeriksaan:**
+
+- Memeriksa setiap kondisi kegagalan pada kode pemrosesan POST. Memastikan `$oldInput` disimpan ke dalam session pada kondisi yang disebutkan.
+
+**Status pemeriksaan:** 
+
+- Sesuai
+
+**Catatan kendala:**
+
+- Tidak ada
