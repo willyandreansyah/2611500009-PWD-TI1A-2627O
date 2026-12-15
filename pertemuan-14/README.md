@@ -663,7 +663,27 @@ pesan, minat, program studi, dan pesan.
 
 **Catatan hasil pemeriksaan:**
 
-- Memeriksa setiap kondisi kegagalan pada kode pemrosesan POST. Memastikan `$oldInput` disimpan ke dalam session pada kondisi yang disebutkan.
+- Memeriksa setiap kondisi kegagalan pada kode pemrosesan POST. Memastikan `$oldInput` disimpan ke dalam session pada kondisi yang disebutkan
+
+**Status pemeriksaan:** 
+
+- Sesuai
+
+**Catatan kendala:**
+
+- Tidak ada
+
+## I.2 Pengambilan Nilai Masukan dari Session
+**Hasil pemeriksaan kode:**
+
+- Pengambilan `$oldInput`: Sesuai
+- Deklarasi `$hasOldInput`: Sesuai
+- Penghapusan `$_SESSION["old_input"]`: Sesuai
+- Urutan penempatan kode: Sesuai
+
+**Catatan hasil pemeriksaan:**
+
+- Memeriksa urutan pengambilan `$oldInput` , deklarasi `$hasOldInput` , dan penghapusan `$_SESSION["old_input"]`. Memastikan ketiganya berada sebelum penentuan sumber nilai formulir
 
 **Status pemeriksaan:** 
 
