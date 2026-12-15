@@ -357,6 +357,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 $errors = $_SESSION["form_errors"] ?? [];
 $statusValidasi = $_SESSION["status_validasi"] ?? "";
 $oldInput = $_SESSION["old_input"] ?? [];
+// P14
+$blokirForm = $_SESSION["blokir_form"] ?? false;
 
 // P12: Mengambil pesan sementara dari session setelah redirect (Rencana Kegiatan).
 $errorsKegiatan = $_SESSION["kegiatan_errors"] ?? [];
