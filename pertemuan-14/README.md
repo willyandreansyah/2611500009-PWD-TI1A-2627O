@@ -854,3 +854,35 @@ pesan, minat, program studi, dan pesan.
 **Status:** 
 
 - Selesai
+
+## J.4 Memverifikasi Hasil UPDATE melalui READ
+
+**Data record yang diuji:**
+
+- ID record: 1
+- Nama sebelum UPDATE: Pesan: Jangan Banyak Tingkah
+- Nama setelah UPDATE: Pesan: Hebat
+
+**Hasil pengujian:**
+
+- Proses UPDATE: Berhasil
+- Pesan keberhasilan: Ditampilkan
+- Data terbaru pada READ: Ditampilkan
+- Kesesuaian data hasil READ: Sesuai
+
+**Catatan hasil pengujian:**
+
+1. Memilih salah satu record yang tersedia melalui tautan Edit (ID 1)
+2. Mengubah satu atau beberapa atribut data (Pesan)
+3. Mengirim perubahan menggunakan tombol Simpan Perubahan
+4. Memastikan pesan keberhasilan UPDATE ditampikan setelah redirect
+5. Memeriksa kembali record pada daftar data kontak
+6. Memastikan nilai yang ditampilkan telah sesuai dengan perubahan yang dikirimkan
+
+**Status:** 
+
+- Berhasil
+
+**Catatan kendala:**
+
+- Tidak ada
