@@ -779,3 +779,29 @@ pesan, minat, program studi, dan pesan.
 **Catatan kendala:**
 
 - Tidak ada
+
+## J.1 Memastikan Pemisahan Aksi Formulir
+
+**Hasil pemeriksaan formulir tambah:**
+
+- Nilai `aksi`: tambah
+- Primary key: Tidak dikirimkan
+
+**Hasil pemeriksaan formulir edit:**
+
+- Nilai `aksi`: update
+- Primary key: 1
+
+**Hasil pemeriksaan record tidak ditemukan:**
+
+- Aksi UPDATE: Tidak dikirimkan
+- Primary key UPDATE: Tidak dikirimkan
+
+**Catatan hasil pemeriksaan:**
+
+1. Membuka aplikasi melalui peramban pada mode tambah. Memeriksa bahwa formulir mengirimkan nilai `aksi=tambah`
+2. Memilih tautan Edit pada salah satu record. Memeriksa bahwa formulir mengirimkan nilai `aksi=update` dan primary key sesuai record yang dipilih
+
+**Status:** 
+
+- Selesai
