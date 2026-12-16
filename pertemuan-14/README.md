@@ -748,3 +748,34 @@ pesan, minat, program studi, dan pesan.
 **Catatan kendala:**
 
 - Tidak ada
+
+## I.5 Pengujian Primary Key dan Record Tidak Ditemukan
+
+**Hasil pengujian primary key tidak valid:**
+
+- ID yang diuji: 0
+- Pesan kesalahan: Ditampilkan
+- Formulir: Tidak diblokir
+
+**Hasil pengujian record tidak ditemukan:**
+
+- ID yang diuji: 90
+- Pesan kesalahan: Ditampilkan
+- Formulir edit: Ditampilkan
+- Tombol Simpan Perubahan: Tidak ditampilkan
+
+**Catatan hasil pengujian:**
+
+1. Akses halaman menggunakan ID yang tidak valid
+2. Memastikan pesan kesalahan ditampikan. Periksa pula apakah formulir masih ditampilkan pada halaman
+3. Akses halaman menggunakan ID positif yang tidak memiliki record
+4. Memastikan pesan bahwa data tidak ditemukan ditampilkan
+5. Memastikan tombol Simpan Perubahan tidak tersedia ketika record tidak ditemukan
+
+**Status pengujian:** 
+
+- Berhasil
+
+**Catatan kendala:**
+
+- Tidak ada
