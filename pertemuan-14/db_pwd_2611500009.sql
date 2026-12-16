@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 07, 2026 at 04:15 PM
+-- Generation Time: Dec 16, 2026 at 03:46 AM
 -- Server version: 8.0.30
 -- PHP Version: 8.1.10
 
@@ -44,7 +44,7 @@ CREATE TABLE `tbl_kontak_2611500009` (
 --
 
 INSERT INTO `tbl_kontak_2611500009` (`id`, `nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, `pesan`) VALUES
-(1, 'Willy Andreansyah', '2611500009@mahasiswa.atmaluhur.ac.id', 1, '2026-11-16', 'saran', 'HTML, CSS', 'TI', 'Jangan Banyak Tingkah'),
+(1, 'Willy Andreansyah', '2611500009@mahasiswa.atmaluhur.ac.id', 1, '2026-11-16', 'saran', 'HTML, CSS', 'TI', 'Hebat'),
 (2, 'Aidil Fitra', '2611500023@mahasiswa.atmaluhur.ac.id', 1, '2026-11-16', 'pertanyaan', 'HTML, CSS', 'TI', 'Saya ingin belajar pemrograman web.'),
 (3, 'Barul', 'barul@gmail.com', 1, '2026-11-30', 'pertanyaan', 'HTML, CSS', 'SI', 'edan'),
 (4, 'Nagi', 'haihai@gmail.com', 8, '2026-11-30', 'pertanyaan', 'HTML, CSS', 'TI', 'Mang Eak'),
