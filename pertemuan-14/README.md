@@ -712,3 +712,39 @@ pesan, minat, program studi, dan pesan.
 **Catatan kendala:**
 
 - Tidak ada
+
+## I.4 Pengujian Pemertahanan Nilai Formulir
+
+**Data record yang diuji:**
+
+- ID record: 1
+- Nama: Willy Andreansyah
+
+**Hasil pengujian:**
+
+| Elemen formulir | Hasil tampilan |
+| -------------------- | --------------------- |
+| Nama | Sesuai |
+| Email | Sesuai |
+| Semester | Sesuai |
+| Tanggal | Sesuai |
+| Radio jenis pesan | Sesuai |
+| Checkbox minat | Sesuai |
+| Select program studi | Sesuai |
+| Pesan | Sesuai |
+
+**Catatan hasil pengujian:**
+
+1. Membuka salah satu record melalui tautan Edit
+2. Memastikan seluruh elemen formulir menampilkan data awal sesuai record
+3. Melakukan pengujian UPDATE dengan data yang tidak memenuhi validasi, contohnya memberi nilai semester dengan 0
+4. Setelah peramban kembali ke formulir Edit, periksa apakah seluruh nilai masukan yang dikirim sebelumnya ditampilkan kembali
+5. Memastikan pilihan radio, checkbox, dan select juga mempertahankan pilihan sebelumnya
+
+**Status pengujian:** 
+
+- Berhasil
+
+**Catatan kendala:**
+
+- Tidak ada

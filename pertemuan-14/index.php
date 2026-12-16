@@ -78,7 +78,10 @@ if (isset($_GET["id"])) {
 		}
 	}
 
-	// mysqli_stmt_close($stmtEdit);
+	// Statement hanya ditutup jika berhasil dibuat (ID valid).
+	if (isset($stmtEdit) && $stmtEdit) {
+		mysqli_stmt_close($stmtEdit);
+	}
 }
 // ---------------------------------------------------------------
 // P12: Pemrosesan formulir (POST) dengan pola yang sama untuk
@@ -93,33 +96,39 @@ if (isset($_GET["id"])) {
 $errors = [];
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-	// P14
-	$aksiForm = is_string($_POST["aksi"] ?? null) ? $_POST["aksi"] : "";
-	$idUpdate = null;
-	// P14: Memastikan aksi formulir sesuai dengan operasi yang diizinkan.
-	if (!in_array($aksiForm, ["tambah", "update"], true)) {
-		$_SESSION["form_errors"] = ["Aksi formulir tidak valid. Tidak ada perubahan data yang dilakukan."];
-		$_SESSION["blokir_form"] = true;
-		header("Location: index.php#contact");
-		exit;
-	}
+	// Menentukan formulir mana yang dikirim melalui input tersembunyi "form_type".
+	$formType = ambilTeks("form_type");
+	$anchor = "home";
 
-	// P14: Memvalidasi primary key sebelum proses UPDATE.
-	if ($aksiForm === "update") {
-		$idInput = is_string($_POST["id"] ?? null) ? trim($_POST["id"]) : "";
-		$idUpdate = filter_var($idInput, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]);
-		if ($idUpdate === false) {
-			$_SESSION["form_errors"] = ["ID data tidak valid. Perubahan tidak dapat disimpan."];
-			$_SESSION["old_input"] = [];
+	// P14
+	$aksiForm = "";
+	$idUpdate = null;
+
+	// P14: Aksi dan primary key hanya diperiksa untuk formulir Kontak.
+	if ($formType === "contact") {
+		$aksiForm = is_string($_POST["aksi"] ?? null) ? $_POST["aksi"] : "";
+
+		// P14: Memastikan aksi formulir sesuai dengan operasi yang diizinkan.
+		if (!in_array($aksiForm, ["tambah", "update"], true)) {
+			$_SESSION["form_errors"] = ["Aksi formulir tidak valid. Tidak ada perubahan data yang dilakukan."];
 			$_SESSION["blokir_form"] = true;
 			header("Location: index.php#contact");
 			exit;
 		}
-	}
 
-	// Menentukan formulir mana yang dikirim melalui input tersembunyi "form_type".
-	$formType = ambilTeks("form_type");
-	$anchor = "home";
+		// P14: Memvalidasi primary key sebelum proses UPDATE.
+		if ($aksiForm === "update") {
+			$idInput = is_string($_POST["id"] ?? null) ? trim($_POST["id"]) : "";
+			$idUpdate = filter_var($idInput, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]);
+			if ($idUpdate === false) {
+				$_SESSION["form_errors"] = ["ID data tidak valid. Perubahan tidak dapat disimpan."];
+				$_SESSION["old_input"] = [];
+				$_SESSION["blokir_form"] = true;
+				header("Location: index.php#contact");
+				exit;
+			}
+		}
+	}
 
 	// =============================================================
 	// FORMULIR KONTAK
@@ -195,46 +204,49 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 				}
 				mysqli_stmt_close($stmtCek);
 			}
+
 			if (!$recordAda) {
 				$_SESSION["form_errors"] = ["Data yang akan diubah tidak ditemukan atau tidak dapat diperiksa."];
 				$_SESSION["old_input"] = $oldInput;
-			}
-		} else {
-			// Menggabungkan pilihan minat menjadi satu teks.
-			$minat = implode(", ", $minatValid);
+			} else {
+				// Menggabungkan pilihan minat menjadi satu teks.
+				$minat = implode(", ", $minatValid);
 
-			$sqlUpdate = "UPDATE tbl_kontak_2611500009 SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan =
-				?, minat = ?, prodi = ?, pesan = ? WHERE id = ?";
+				$sqlUpdate = "UPDATE tbl_kontak_2611500009 SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan = ?, minat = ?, prodi = ?, pesan = ? WHERE id = ?";
 
-			$stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate);
+				$stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate);
 
-			if ($stmtUpdate) {
-				mysqli_stmt_bind_param(
-					$stmtUpdate,
-					"ssisssssi",
-					$nama,
-					$email,
-					$semesterValid,
-					$tanggal,
-					$jenisPesan,
-					$minat,
-					$prodi,
-					$pesan,
-					$idUpdate
-				);
+				if ($stmtUpdate) {
+					mysqli_stmt_bind_param(
+						$stmtUpdate,
+						"ssisssssi",
+						$nama,
+						$email,
+						$semesterValid,
+						$tanggal,
+						$jenisPesan,
+						$minat,
+						$prodi,
+						$pesan,
+						$idUpdate
+					);
 
-				if (mysqli_stmt_execute($stmtUpdate)) {
-					$_SESSION["status_validasi"] = "Perubahan data berhasil disimpan.";
-					unset($_SESSION["form_errors"], $_SESSION["old_input"]);
+					if (mysqli_stmt_execute($stmtUpdate)) {
+						$_SESSION["status_validasi"] = "Perubahan data berhasil disimpan.";
+						unset($_SESSION["form_errors"], $_SESSION["old_input"]);
+					} else {
+						$_SESSION["form_errors"] = ["Perubahan data gagal disimpan ke database."];
+						$_SESSION["old_input"] = $oldInput;
+					}
+					mysqli_stmt_close($stmtUpdate);
 				} else {
-					$_SESSION["form_errors"] = ["Perubahan data gagal disimpan ke database."];
+					$_SESSION["form_errors"] = ["Kueri UPDATE gagal disiapkan."];
 					$_SESSION["old_input"] = $oldInput;
 				}
-				mysqli_stmt_close($stmtUpdate);
-			} else {
-				$_SESSION["form_errors"] = ["Kueri UPDATE gagal disiapkan."];
-				$_SESSION["old_input"] = $oldInput;
 			}
+		} else {
+			// Proses CREATE: menggabungkan pilihan minat menjadi satu teks.
+			$minat = implode(", ", $minatValid);
 
 			// Menyiapkan kueri INSERT.
 			$sqlInsert = "INSERT INTO tbl_kontak_2611500009
@@ -348,7 +360,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 	$updateGagal = ($aksiForm === "update" && count($_SESSION["form_errors"] ?? []) > 0);
 	$tujuan = $updateGagal
 		? "index.php?id=" . $idUpdate . "#contact"
-		: "index.php#contact";
+		: "index.php#" . $anchor;
 	header("Location: " . $tujuan);
 	exit;
 }
@@ -373,6 +385,8 @@ unset($_SESSION["old_input"]);
 unset($_SESSION["kegiatan_errors"]);
 unset($_SESSION["kegiatan_status"]);
 unset($_SESSION["kegiatan_old_input"]);
+// P14
+unset($_SESSION["blokir_form"]);
 
 // P13: Menentukan mode formulir dan status record.
 $modeEdit = isset($_GET["id"]);
@@ -639,6 +653,8 @@ $labelKegiatan = [
 			<form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
 				<?= !$modeEdit ? 'data-validation="contact"' : '' ?>
 				action="index.php" method="post" novalidate>
+
+				<input type="hidden" name="form_type" value="contact" />
 
 				<?php if ($modeEdit && $recordDitemukan): ?>
 					<input type="hidden" name="aksi" value="update" />
