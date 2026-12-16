@@ -834,3 +834,23 @@ pesan, minat, program studi, dan pesan.
 **Status:** 
 
 - Selesai
+
+## J.3 Menerapkan dan Menguji Kondisi Penampilan Formulir
+
+- Kondisi penampilan: `if (!$blokirForm)`
+- Pengujian kondisi normal: Formulir ditampilkan
+- Pengujian sementara `$blokirForm = true`: Formulir disembunyikan
+- Setelah perintah sementara dihapus: Formulir ditampilkan
+- Perintah pengujian sementara: Sudah dihapus
+
+**Catatan hasil pengujian:**
+
+1. Membuka aplikasi melalui peramban. Memastikan formulir tambah ditampikan pada kondisi normal
+2. Untuk menguji kondisi formulir disembunyikan, buka `pertemuan-14\index.php` dan cari bagian pengambilan nilai session `$blokirForm`
+3. Menambahkan sementara perintah `$blokirForm = true;` setelah pengambilan nilai session dan sebelum variabel session dihapus menggunakan `unset()`
+4. Menyimpan perubahan dan muat ulang halaman melalui peramban. Pastikan formulir tidak ditampilkan
+5. Hapus kembali perintah sementara `$blokirForm = true;`, simpan perubahan, dan muat ulang halaman. Pastikan formulir ditampilkan kembali
+
+**Status:** 
+
+- Selesai
