@@ -805,3 +805,32 @@ pesan, minat, program studi, dan pesan.
 **Status:** 
 
 - Selesai
+
+## J.2 Memastikan Formulir Edit Berdasarkan Record
+
+**Hasil pemeriksaan record ditemukan:**
+
+- Data awal formulir: Ditampilkan
+- Tombol Simpan Perubahan: Ditampilkan
+- Tautan Batal: Ditampilkan
+
+**Hasil pemeriksaan record tidak ditemukan:**
+
+- Pesan data tidak ditemukan: Ditampilkan
+- Tombol pengiriman formulir: Tidak ditampilkan
+
+**Hasil pemeriksaan mode tambah:**
+
+- Tombol Kirim: Ditampilkan
+- Tombol Batal: Ditampilkan
+
+**Catatan hasil pengujian:**
+
+1. Memilih tautan Edit pada record yang tersedia. Memastikan tombol Simpan Perubahan dan tautan Batal ditampikan
+2. Memastikan tautan Batal mengarahkan pengguna ke `index.php#contact`
+3. Membuka alamat edit menggunakan ID yang tidak ditemukan. Memastikan pesan bahwa data tidak ditemukan ditampilkan dan tombol pengiriman formulir tidak tersedia
+4. Membuka halaman mode tambah. Memastikan tombol Kirim dan Batal tetap ditampilkan
+
+**Status:** 
+
+- Selesai
