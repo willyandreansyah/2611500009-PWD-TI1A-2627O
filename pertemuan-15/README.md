@@ -103,3 +103,33 @@ CRUD.
 **Catatan kendala:** 
 
 - Tidak ada
+
+## B.3 Pemeriksaan Basis Data dan Tabel Kontak
+
+- Nama basis data: `db_pwd_2611500009`
+- Nama tabel: `tbl_kontak_2611500009`
+- Atribut primary key: `id`
+- Tipe data `id`: `INT`
+- `AUTO_INCREMENT`: Ya
+- Jumlah record saat pemeriksaan: 8
+- Record yang tersedia untuk pengujian: 8
+
+**Hasil pemeriksaan:**
+
+- Basis data tersedia: Ya
+- Tabel kontak tersedia: Ya
+- Struktur atribut sesuai: Ya
+- Primary key dan `AUTO_INCREMENT` sesuai: Ya
+- Record kontak tersedia: Ya
+
+**Catatan hasil pemeriksaan:**
+
+- Memastikan basis data `db_pwd_261500009` dan tabel `tbl_kontak_2611500009` tersedia. Memeriksa struktur atribut, primary key, AUTO_INCREMENT, dan keberadaan record
+
+**Status pemeriksaan:** 
+
+- Berhasil
+
+**Catatan kendala:** 
+
+- Tidak ada
